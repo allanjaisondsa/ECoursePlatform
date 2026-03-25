@@ -24,17 +24,17 @@ app.use(cors({
 
 app.use(cookie_parser());
 
-app.use('/api/auth', authRouter);
-app.use('/api/courses', courseRouter);
-app.use('/api/admin', adminRouter)
-app.use("/api/profile", profileRouter);
+app.use('/ecommerce/api/auth', authRouter);
+app.use('/ecommerce/api/courses', courseRouter);
+app.use('/ecommerce/api/admin', adminRouter);
+app.use('/ecommerce/api/profile', profileRouter);
 
 
-app.use("/uploads", express.static("uploads", {
+app.use('/ecommerce/uploads', express.static('uploads', {
     acceptRanges: true
 }));
 
-const CLIENT_BUILD_PATH = path.join(__dirname, "client", "dist");
+const CLIENT_BUILD_PATH = path.join(__dirname, "dist");
 
 app.use(express.static(CLIENT_BUILD_PATH));
 

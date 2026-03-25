@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../api";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Avatar, Header } from "../UI";
@@ -13,7 +13,7 @@ export default function CourseDetail() {
   useEffect(() => {
     async function getDescription() {
       try {
-        const res = await axios.post(
+        const res = await api.post(
           `/api/courses/getvideodescription`,
           { courseId: id },
           { withCredentials: true }
@@ -52,7 +52,7 @@ export default function CourseDetail() {
             className="w-full max-h-[70vh] bg-black rounded-b-xl"
           >
             <source
-              src={`/api/courses/video/${id}`}
+              src={`/vinutha/api/courses/video/${id}`}
               type="video/mp4"
             />
           </video>

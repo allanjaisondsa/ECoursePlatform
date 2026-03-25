@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../api";
 import { useState } from "react";
 import { useUserContext } from "../usercontext";
 
@@ -22,7 +22,7 @@ export default function Register() {
 
     try {
       setLoading(true);
-      const res = await axios.post(
+      const res = await api.post(
         `/api/auth/register`,
         { email, password, phoneno },
         { withCredentials: true }

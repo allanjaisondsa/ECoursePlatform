@@ -1,9 +1,9 @@
-import axios from "axios";
+import api from "../../api";
 import { useEffect, useState } from "react";
 import { useUserContext } from "../usercontext";
 import { useNavigate } from "react-router-dom";
 
-const API = import.meta.env.VITE_API_URL;
+
 
 export default function Profile() {
     const { state } = useUserContext();
@@ -24,7 +24,7 @@ export default function Profile() {
     useEffect(() => {
         if (!state.userId) return;
 
-        axios
+        api
             .get(`/api/profile`, { withCredentials: true })
             .then((res) => {
                 setUser(res.data.user);
@@ -36,7 +36,7 @@ export default function Profile() {
     function saveUsername() {
         setLoading(true);
 
-        axios
+        api
             .put(
                 `/api/profile/username`,
                 { username },
@@ -56,7 +56,7 @@ export default function Profile() {
 
         setPreview(URL.createObjectURL(file));
 
-        axios
+        api
             .put(`/api/profile/pfp`, fd, {
                 withCredentials: true,
             })

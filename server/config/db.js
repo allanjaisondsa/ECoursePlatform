@@ -2,9 +2,9 @@ const mysql2 = require('mysql2')
 
 const db = mysql2.createPool({
     host: 'localhost',
-    user: 'root',
-    password: '',
-    database: 'vinu'
+    user: 'teenqjde_allan',
+    password: 'iamvigi24022004',
+    database: 'teenqjde_ECommerce'
 }
 ).promise()
 

@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../api";
 import { useEffect, useState } from "react";
 
 
@@ -7,7 +7,7 @@ export default function ManageCourses() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios
+    api
       .get(`/api/courses`, { withCredentials: true })
       .then((res) => {
         setCourses(res.data.courseslist || []);
@@ -25,7 +25,7 @@ export default function ManageCourses() {
   }
 
   function saveName(course) {
-    axios.put(
+    api.put(
       `/api/courses/update/${course.courseId}`,
       { name: course.name },
       { withCredentials: true }
@@ -36,7 +36,7 @@ export default function ManageCourses() {
     const fd = new FormData();
     fd.append("banner", file);
 
-    axios
+    api
       .put(
         `/api/courses/update-banner/${courseId}`,
         fd,
@@ -56,7 +56,7 @@ export default function ManageCourses() {
   function deleteCourse(courseId) {
     if (!confirm("Delete this course?")) return;
 
-    axios
+    api
       .delete(`/api/courses/delete/${courseId}`, {
         withCredentials: true,
       })

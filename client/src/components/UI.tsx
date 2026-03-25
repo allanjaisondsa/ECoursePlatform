@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../api";
 import { useState } from "react";
 import { useUserContext } from "./usercontext";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -58,7 +58,7 @@ export function LogoutScreen({ onClose }) {
     const handleLogout = async () => {
         try {
             setLoading(true);
-            const res = await axios.get(
+            const res = await api.get(
                 `/api/auth/logout`,
                 { withCredentials: true }
             );

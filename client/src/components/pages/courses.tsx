@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useUserContext } from "../usercontext";
-import axios from "axios";
+import api from "../../api";
 import { Avatar, Header } from "../UI";
 import { useNavigate } from "react-router-dom";
 
-const API = import.meta.env.VITE_API_URL;
+
 
 export default function Courses({ ignoreId = null }) {
   const { state } = useUserContext();
@@ -17,7 +17,7 @@ export default function Courses({ ignoreId = null }) {
   useEffect(() => {
     async function getCourses() {
       try {
-        const res = await axios.get(`/api/courses`, {
+        const res = await api.get(`/api/courses`, {
           withCredentials: true,
         });
 

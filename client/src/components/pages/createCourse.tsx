@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../api";
 import { useState } from "react";
 
 export default function CreateCourse() {
@@ -25,7 +25,7 @@ export default function CreateCourse() {
         try {
             setLoading(true);
 
-            const res = await axios.post(
+            const res = await api.post(
                 `/api/admin/createcourse`,
                 formData,
                 {

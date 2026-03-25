@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../api";
 import { useEffect, useState } from "react";
 
 export default function ManageUsers() {
@@ -9,7 +9,7 @@ export default function ManageUsers() {
   useEffect(() => {
     async function getUsers() {
       try {
-        const result = await axios.get(
+        const result = await api.get(
           `/api/admin/getusers`,
           { withCredentials: true }
         );
@@ -29,7 +29,7 @@ export default function ManageUsers() {
 
   async function updateRank(userId, rank) {
     try {
-      await axios.post(
+      await api.post(
         `/api/admin/updaterank`,
         { userId, rank },
         { withCredentials: true }

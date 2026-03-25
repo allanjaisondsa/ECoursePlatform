@@ -5,7 +5,7 @@ import Login from "./components/pages/login";
 import Register from "./components/pages/register";
 import Admin from "./components/pages/admin";
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "./api";
 import Courses from "./components/pages/courses";
 import CourseDetail from "./components/pages/courseDetail";
 import Profile from "./components/pages/profile";
@@ -26,7 +26,7 @@ export default function App() {
           }
         })
 
-        const res = await axios.get(`/api/auth/getuserinfo`, { withCredentials: true })
+        const res = await api.get(`/api/auth/getuserinfo`, { withCredentials: true })
 
         if (res.status == 200 && res.data) {
           const { pfp, rank, userId, username } = res.data.userinfo;
@@ -77,7 +77,7 @@ export default function App() {
 
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/vinutha">
       <Routes>
         <Route path="/" element={<DashBoard />}></Route>
         <Route path="/login" element={state.userId ? <Navigate to={'/'} /> : <Login />}></Route>
